@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ControlLab • Mișcare</title>
+
+    <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+
+    <main class="page">
+
+        <a class="back-link" href="../index.html">
+            ← Înapoi la pagina principală
+        </a>
+
+        <h1>
+            Controlul mișcării
+        </h1>
+
+        <p>
+            În robotică, motoarele nu sunt controlate direct doar prin setarea unei puteri fixe.
+            Pentru ca un robot să poată ajunge precis la o poziție sau să mențină o anumită viteză,
+            este nevoie de sisteme de control numite controlere de motoare.
+        </p>
+
+        <p>
+            Un controler de motor reprezintă un algoritm care calculează constant puterea ce trebuie trimisă către motor pentru a atinge o anumită țintă.
+        </p>
+
+        <p>
+            Ținta poate fi:
+        </p>
+
+        <ul>
+            <li>o poziție</li>
+            <li>o viteză</li>
+            <li>un unghi</li>
+            <li>o traiectorie</li>
+        </ul>
+
+        <p>
+            Aceste sisteme funcționează de obicei în buclă închisă (closed-loop control), ceea ce înseamnă că robotul verifică permanent starea motorului folosind senzori precum:
+        </p>
+
+        <ul>
+            <li>encodere</li>
+            <li>giroscoape</li>
+            <li>camere</li>
+            <li>senzori de poziție</li>
+        </ul>
+
+        <h2>
+            Ce este un sistem în buclă închisă?
+        </h2>
+
+        <p>
+            Într-un sistem în buclă închisă, robotul citește constant starea actuală a mecanismului,
+            o compară cu ținta și modifică puterea motorului pentru a reduce eroarea.
+        </p>
+
+        <div class="formula-card">
+            <code>
+                Țintă → Controller → Motor → Senzori → Feedback → Controller
+            </code>
+        </div>
+
+        <p>
+            Acest mecanism permite:
+        </p>
+
+        <ul>
+            <li>corectarea erorilor</li>
+            <li>mișcare precisă</li>
+            <li>stabilitate</li>
+            <li>control automat</li>
+        </ul>
+
+        <h2>
+            Controler PID
+        </h2>
+
+        <p>
+            Cel mai cunoscut și utilizat controler în robotică este PID.
+        </p>
+
+        <p>
+            PID vine de la:
+        </p>
+
+        <ul>
+            <li>Proporțional</li>
+            <li>Integral</li>
+            <li>Derivativ</li>
+        </ul>
+
+        <p>
+            Acest algoritm calculează puterea motorului folosind trei componente diferite.
+        </p>
+
+        <div class="formula-card">
+            <code>
+                output = P × error + I × ∫error dt + D × d(error)/dt
+            </code>
+        </div>
+
+        <h2>
+            Componenta Proporțională (P)
+        </h2>
+
+        <p>
+            Componenta P reacționează la eroarea curentă.
+            Cu cât robotul este mai departe de țintă, cu atât motorul primește mai multă putere.
+        </p>
+
+        <p>
+            Avantaje:
+        </p>
+
+        <ul>
+            <li>reacție rapidă</li>
+            <li>simplu de implementat</li>
+        </ul>
+
+        <p>
+            Dezavantaje:
+        </p>
+
+        <ul>
+            <li>poate produce oscilații</li>
+            <li>poate să nu atingă perfect ținta</li>
+        </ul>
+
+        <h2>
+            Componenta Integrală (I)
+        </h2>
+
+        <p>
+            Componenta I acumulează eroarea în timp.
+            Aceasta ajută robotul să elimine erorile mici rămase și să atingă exact ținta.
+        </p>
+
+        <p>
+            Avantaje:
+        </p>
+
+        <ul>
+            <li>precizie mai bună</li>
+        </ul>
+
+        <p>
+            Dezavantaje:
+        </p>
+
+        <ul>
+            <li>poate produce overshoot</li>
+            <li>poate destabiliza sistemul dacă este prea mare</li>
+        </ul>
+
+        <h2>
+            Componenta Derivative (D)
+        </h2>
+
+        <p>
+            Componenta D analizează viteza cu care se schimbă eroarea.
+            Aceasta funcționează ca un sistem de amortizare:
+        </p>
+
+        <ul>
+            <li>reduce oscilațiile</li>
+            <li>stabilizează mișcarea</li>
+            <li>încetinește robotul înainte de țintă</li>
+        </ul>
+
+        <h2>
+            Controler PD
+        </h2>
+
+        <p>
+            PD este o versiune simplificată a PID care folosește doar componentele P și D.
+        </p>
+
+        <div class="formula-card">
+            <code>
+                output = P × error + D × d(error)/dt
+            </code>
+        </div>
+
+        <p>
+            Acest controller este foarte folosit în robotică deoarece:
+        </p>
+
+        <ul>
+            <li>este stabil</li>
+            <li>este simplu</li>
+            <li>răspunde rapid</li>
+        </ul>
+
+        <p>
+            În multe sisteme FTC, PD este suficient pentru:
+        </p>
+
+        <ul>
+            <li>brațe robotice</li>
+            <li>turret-uri</li>
+            <li>lift-uri</li>
+        </ul>
+
+        <h2>
+            Controler PIDF
+        </h2>
+
+        <p>
+            PIDF adaugă încă o componentă: Feedforward (F).
+        </p>
+
+        <div class="formula-card">
+            <code>
+                output = P × error + I × ∫error dt + D × d(error)/dt + F
+            </code>
+        </div>
+
+        <p>
+            Componenta F reprezintă o estimare a puterii necesare înainte ca eroarea să apară.
+        </p>
+
+        <p>
+            Aceasta este utilă pentru:
+        </p>
+
+        <ul>
+            <li>compensarea gravitației</li>
+            <li>mecanisme grele</li>
+            <li>control al vitezei</li>
+        </ul>
+
+        <h2>
+            Feedforward
+        </h2>
+
+        <p>
+            Feedforward-ul încearcă să prezică puterea necesară fără să aștepte apariția erorii.
+            Acest lucru poate face sistemul mai rapid, mai stabil și mai eficient.
+        </p>
+
+        <h2>
+            Controler Bang-Bang
+        </h2>
+
+        <p>
+            Bang-Bang este un controller foarte simplu.
+            Acesta folosește doar două stări:
+        </p>
+
+        <div class="formula-card">
+            <code>
+                dacă eroare > 0 → putere maximă
+            </code>
+        </div>
+
+        <div class="formula-card">
+            <code>
+                dacă eroare < 0 → putere minimă
+            </code>
+        </div>
+
+        <p>
+            Avantaje:
+        </p>
+
+        <ul>
+            <li>foarte simplu</li>
+            <li>foarte rapid</li>
+        </ul>
+
+        <p>
+            Dezavantaje:
+        </p>
+
+        <ul>
+            <li>oscilații mari</li>
+            <li>control imprecis</li>
+        </ul>
+
+        <h2>
+            Concluzie
+        </h2>
+
+        <p>
+            Motor controllers reprezintă baza controlului modern în robotică.
+            Acești algoritmi permit roboților să se miște precis, stabil și autonom folosind feedback constant de la senzori.
+        </p>
+
+        <p>
+            Dintre aceștia, PID rămâne unul dintre cei mai populari algoritmi datorită simplității, eficienței și flexibilității sale.
+        </p>
+
+    </main>
+
+</body>
+</html>

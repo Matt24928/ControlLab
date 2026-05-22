@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ControlLab • Odometrie</title>
+
+    <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+
+    <main class="page">
+
+        <a class="back-link" href="../index.html">
+            ← Înapoi la pagina principală
+        </a>
+
+        <h1>
+            Odometrie
+        </h1>
+
+        <p>
+            Odometria reprezintă metoda prin care un robot își estimează poziția și deplasarea folosind senzori montați pe roți sau pe mecanisme speciale numite poduri de odometrie.
+        </p>
+
+        <p>
+            În robotică, odometria este folosită pentru:
+        </p>
+
+        <ul>
+            <li>urmărirea poziției robotului</li>
+            <li>deplasare autonomă</li>
+            <li>urmărirea traiectoriei</li>
+            <li>localizare pe teren</li>
+        </ul>
+
+        <h2>
+            Cum funcționează?
+        </h2>
+
+        <p>
+            Majoritatea sistemelor de odometrie folosesc encodere.
+        </p>
+
+        <p>
+            Un encoder generează un anumit număr de tick-uri pe rotație atunci când roata se învârte.
+        </p>
+
+        <div class="formula-card">
+            <code>
+                8192 ticks = 1 rotație completă
+            </code>
+        </div>
+
+        <p>
+            Robotul citește constant numărul de tick-uri generate de encoder și poate determina cât s-a rotit roata.
+        </p>
+
+        <h2>
+            Calcularea distanței
+        </h2>
+
+        <p>
+            Mai întâi se calculează circumferința roții:
+        </p>
+
+        <div class="formula-card">
+            <code>
+                C = 2πr
+            </code>
+        </div>
+
+        <div class="formula-card">
+            <code>
+                C = πd
+            </code>
+        </div>
+
+        <p>
+            unde:
+        </p>
+
+        <ul>
+            <li>C = circumferința roții</li>
+            <li>r = raza</li>
+            <li>d = diametrul</li>
+        </ul>
+
+        <h2>
+            Distanța parcursă
+        </h2>
+
+        <p>
+            După aceea, distanța poate fi calculată folosind numărul de tick-uri.
+        </p>
+
+        <div class="formula-card">
+            <code>
+                distance = (ticks / ticksPerRevolution) × wheelCircumference
+            </code>
+        </div>
+
+        <p>
+            Astfel, robotul poate estima cât s-a deplasat.
+        </p>
+
+        <h2>
+            Tick-uri pe secundă
+        </h2>
+
+        <p>
+            Unele sisteme citesc și viteza encoderului, adică tick-uri pe secundă.
+            Acest lucru permite calcularea vitezei robotului și a mișcării în timp real.
+        </p>
+
+        <div class="formula-card">
+            <code>
+                velocity = (ticksPerSecond / ticksPerRevolution) × wheelCircumference
+            </code>
+        </div>
+
+        <h2>
+            Limitări
+        </h2>
+
+        <p>
+            Odometria nu este perfectă.
+            Erorile pot apărea din cauza:
+        </p>
+
+        <ul>
+            <li>alunecării roților</li>
+            <li>denivelărilor</li>
+            <li>drift-ului</li>
+            <li>erorilor mecanice</li>
+        </ul>
+
+        <p>
+            Din acest motiv, multe sisteme combină odometria cu:
+        </p>
+
+        <ul>
+            <li>camere</li>
+            <li>IMU-uri</li>
+            <li>AprilTags</li>
+            <li>senzori suplimentari</li>
+        </ul>
+
+        <p>
+            pentru o localizare mai precisă.
+        </p>
+
+    </main>
+
+</body>
+</html>

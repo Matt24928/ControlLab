@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ControlLab • PID</title>
+
+    <link rel="stylesheet" href="../css/pid.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a class="back-link" href="../index.html">← Înapoi la pagina principală</a>
+        <h1>Simulator PID</h1>
+    </header>
+
+    <main class="container">
+        <section class="panel intro">
+            <h2>Controler PID</h2>
+            <p>
+                Acesta este simulatorul interactiv pentru PID. Poți modifica valorile P, I și D,
+                iar graficul îți arată cum răspunde sistemul.
+            </p>
+        </section>
+
+        <section class="panel simulator">
+            <div class="controls">
+                <div class="control">
+                    <label>P <span id="pValue">1.20</span></label>
+                    <input id="pSlider" type="range" min="0" max="3" step="0.01" value="1.20">
+                </div>
+
+                <div class="control">
+                    <label>I <span id="iValue">0.03</span></label>
+                    <input id="iSlider" type="range" min="0" max="0.5" step="0.01" value="0.03">
+                </div>
+
+                <div class="control">
+                    <label>D <span id="dValue">0.25</span></label>
+                    <input id="dSlider" type="range" min="0" max="1.5" step="0.01" value="0.25">
+                </div>
+
+                <div class="control">
+                    <label>Țintă <span id="targetValue">100</span></label>
+                    <input id="targetSlider" type="range" min="20" max="150" step="1" value="100">
+                </div>
+
+                <div class="control">
+                    <label>Viteza simulării <span id="speedValue">1.0x</span></label>
+                    <input id="speedSlider" type="range" min="0.2" max="5" step="0.1" value="1">
+                </div>
+            </div>
+
+            <div class="buttons">
+                <button id="startBtn">Pornește</button>
+                <button id="stopBtn">Oprește</button>
+                <button id="restartBtn">Repornește</button>
+            </div>
+
+            <div class="stats">
+                <div class="stat">
+                    <span>Poziție</span>
+                    <strong id="positionStat">0.00</strong>
+                </div>
+                <div class="stat">
+                    <span>Eroare</span>
+                    <strong id="errorStat">0.00</strong>
+                </div>
+                <div class="stat">
+                    <span>Viteză</span>
+                    <strong id="velocityStat">0.00</strong>
+                </div>
+            </div>
+
+            <div class="chart-wrap">
+                <canvas id="chart"></canvas>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/pid.js"></script>
+</body>
+</html>

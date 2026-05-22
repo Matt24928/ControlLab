@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ControlLab • Viziune</title>
+
+    <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+
+    <main class="page">
+
+        <a class="back-link" href="../index.html">
+            ← Înapoi la pagina principală
+        </a>
+
+        <h1>
+            Viziune computerizată
+        </h1>
+
+        <p>
+            Viziunea computerizată reprezintă capacitatea unui robot de a analiza și interpreta imaginile capturate de o cameră.
+            Folosind o cameră obișnuită și OpenCV, un robot poate detecta obiecte și poate determina poziția acestora în imagine.
+        </p>
+
+        <p>
+            Această tehnologie este folosită frecvent în robotică pentru:
+        </p>
+
+        <ul>
+            <li>detectarea obiectelor</li>
+            <li>urmărirea țintelor</li>
+            <li>alinierea roboților</li>
+            <li>navigație autonomă</li>
+            <li>sisteme de urmărire a țintelor</li>
+        </ul>
+
+        <h2>
+            Ce sunt tx și ty?
+        </h2>
+
+        <p>
+            Pentru ca un robot să poată interacționa cu obiectele din jurul său, acesta trebuie mai întâi să determine unde se află obiectele în imaginea capturată de cameră.
+            În sistemele de viziune computerizată, poziția unui obiect este determinată raportându-l la centrul imaginii.
+            Astfel, robotul poate afla dacă obiectul se află în stânga, în dreapta, mai sus sau mai jos față de direcția în care privește camera.
+            Pentru acest lucru sunt folosite două valori foarte importante: tx și ty, care descriu deviația obiectului față de centrul imaginii.
+        </p>
+
+        <p>
+            Valorile tx și ty sunt calculate prin compararea poziției obiectului detectat cu centrul imaginii capturate de cameră.
+            După detectarea obiectului cu ajutorul OpenCV, se determină centrul acestuia folosind coordonatele conturului sau ale dreptunghiului de încadrare.
+            Apoi se calculează diferența dintre poziția obiectului și centrul imaginii, obținându-se deviația în pixeli pe axa orizontală și verticală.
+            Deoarece această diferență reprezintă doar o distanță în imagine, ea trebuie convertită într-o deviație unghiulară folosind câmpul vizual (FOV) al camerei și rezoluția imaginii.
+            Astfel, tx reprezintă deviația unghiulară pe orizontală, iar ty reprezintă deviația unghiulară pe verticală.
+        </p>
+
+        <h2>
+            Formula pentru offset-ul în pixeli
+        </h2>
+
+        <div class="formula-card">
+            <code>
+                pixelOffsetX = objectCenterX - imageCenterX
+            </code>
+        </div>
+
+        <div class="formula-card">
+            <code>
+                pixelOffsetY = objectCenterY - imageCenterY
+            </code>
+        </div>
+
+        <p>
+            Aceste formule calculează distanța dintre centrul obiectului și centrul imaginii.
+        </p>
+
+        <h2>
+            Conversia în deviație unghiulară
+        </h2>
+
+        <p>
+            Pentru a transforma deviația în pixeli într-o deviație unghiulară, se folosește câmpul vizual al camerei (FOV).
+        </p>
+
+        <div class="formula-card">
+            <code>
+                degreesPerPixelX = horizontalFOV / imageWidth
+            </code>
+        </div>
+
+        <div class="formula-card">
+            <code>
+                degreesPerPixelY = verticalFOV / imageHeight
+            </code>
+        </div>
+
+        <h2>
+            Calculul final al valorilor tx și ty
+        </h2>
+
+        <div class="formula-card">
+            <code>
+                tx = pixelOffsetX × degreesPerPixelX
+            </code>
+        </div>
+
+        <div class="formula-card">
+            <code>
+                ty = pixelOffsetY × degreesPerPixelY
+            </code>
+        </div>
+
+        <h2>
+            Formula completă
+        </h2>
+
+        <div class="formula-card">
+            <code>
+                tx = ((objectCenterX - imageCenterX) / imageWidth) × horizontalFOV
+            </code>
+        </div>
+
+        <div class="formula-card">
+            <code>
+                ty = ((objectCenterY - imageCenterY) / imageHeight) × verticalFOV
+            </code>
+        </div>
+
+        <p>
+            Aceste formule permit robotului să determine unghiul la care se află obiectul detectat față de direcția camerei.
+        </p>
+        <h2>
+    Calcularea coordonatelor relative
+</h2>
+
+<p>
+    Folosind valorile tx și ty, robotul poate calcula poziția relativă a obiectului față de cameră.
+    Aceste coordonate sunt numite coordonate relative deoarece sunt calculate raportat la poziția robotului.
+</p>
+
+<p>
+    Cu ajutorul trigonometriei, robotul poate transforma deviațiile unghiulare în distanțe reale.
+</p>
+
+<h2>
+    Calcularea distanței folosind tangenta
+</h2>
+
+<p>
+    Una dintre cele mai utilizate metode este folosirea tangentei pentru a calcula distanța până la obiect.
+</p>
+
+<div class="formula-card">
+    <code>
+        tan(θ) = opposite / adjacent
+    </code>
+</div>
+
+<div class="formula-card">
+    <code>
+        distance = heightDifference / tan(ty)
+    </code>
+</div>
+
+<p>
+    unde:
+</p>
+
+<ul>
+    <li>heightDifference = diferența de înălțime dintre cameră și obiect</li>
+    <li>ty = unghiul vertical detectat de cameră</li>
+</ul>
+
+<h2>
+    Calcularea offset-ului lateral
+</h2>
+
+<p>
+    După calcularea distanței, robotul poate determina și cât de mult este obiectul deplasat lateral folosind tx.
+</p>
+
+<div class="formula-card">
+    <code>
+        offsetX = distance × tan(tx)
+    </code>
+</div>
+
+<h2>
+    Teorema lui Pitagora
+</h2>
+
+<p>
+    Dacă robotul cunoaște componentele pe axele X și Y, poate calcula distanța totală până la obiect.
+</p>
+
+<div class="formula-card">
+    <code>
+        distance = √(x² + y²)
+    </code>
+</div>
+
+<h2>
+    Coordonate relative și absolute
+</h2>
+
+<p>
+    Folosind formulele anterioare, robotul poate calcula coordonatele relative ale obiectului față de poziția sa.
+    Totuși, pentru navigație autonomă este nevoie de coordonate absolute pe teren.
+</p>
+
+<p>
+    Dacă robotul cunoaște:
+</p>
+
+<ul>
+    <li>poziția sa pe teren</li>
+    <li>unghiul de rotație</li>
+    <li>coordonatele relative ale obiectului</li>
+</ul>
+
+<p>
+    atunci coordonatele relative pot fi transformate în coordonate absolute folosind o matrice de rotație.
+</p>
+
+<h2>
+    Matrice de rotație
+</h2>
+
+<div class="formula-card">
+    <code>
+        globalX = robotX + relativeX × cos(θ) - relativeY × sin(θ)
+    </code>
+</div>
+
+<div class="formula-card">
+    <code>
+        globalY = robotY + relativeX × sin(θ) + relativeY × cos(θ)
+    </code>
+</div>
+
+<p>
+    Aceste formule permit transformarea coordonatelor din sistemul local al robotului în sistemul global al terenului.
+</p>
+
+<p>
+    Același principiu este folosit în:
+</p>
+
+<ul>
+    <li>odometrie</li>
+            <li>urmărirea traiectoriei</li>
+    <li>navigație autonomă</li>
+    <li>sisteme moderne FTC și FRC</li>
+</ul>
+
+<h2>
+    Simulator coordonate relative → absolute
+</h2>
+
+<p>
+    Modifică poziția și rotația robotului pentru a observa cum sunt transformate coordonatele relative în coordonate absolute.
+</p>
+
+<div class="vision-sim">
+
+    <div class="slider-group">
+        <label>
+            X robot
+        </label>
+        <input type="range" id="robotX" min="0" max="500" value="250">
+        <span id="robotXValue">250</span>
+    </div>
+
+    <div class="slider-group">
+        <label>
+            Y robot
+        </label>
+        <input type="range" id="robotY" min="0" max="500" value="250">
+        <span id="robotYValue">250</span>
+    </div>
+
+    <div class="slider-group">
+        <label>
+            Rotație θ
+        </label>
+        <input type="range" id="robotAngle" min="0" max="360" value="0">
+        <span id="robotAngleValue">0°</span>
+    </div>
+
+    <div class="slider-group">
+        <label>
+            X relativ
+        </label>
+        <input type="range" id="relativeX" min="-200" max="200" value="100">
+        <span id="relativeXValue">100</span>
+    </div>
+
+    <div class="slider-group">
+        <label>
+            Y relativ
+        <span id="relativeYValue">80</span>
+    </div>
+
+    <canvas id="visionCanvas" width="700" height="500"></canvas>
+
+    <div class="formula-card">
+        <code id="globalCoords">
+            Poziție globală: (0 , 0)
+        </code>
+    </div>
+
+</div>
+
+<script>
+
+const canvas = document.getElementById("visionCanvas");
+const ctx = canvas.getContext("2d");
+
+const robotX = document.getElementById("robotX");
+const robotY = document.getElementById("robotY");
+const robotAngle = document.getElementById("robotAngle");
+const relativeX = document.getElementById("relativeX");
+const relativeY = document.getElementById("relativeY");
+
+const robotXValue = document.getElementById("robotXValue");
+const robotYValue = document.getElementById("robotYValue");
+const robotAngleValue = document.getElementById("robotAngleValue");
+const relativeXValue = document.getElementById("relativeXValue");
+const relativeYValue = document.getElementById("relativeYValue");
+
+const globalCoords = document.getElementById("globalCoords");
+
+function updateSimulation(){
+
+    const rx = Number(robotX.value);
+    const ry = Number(robotY.value);
+
+    const angleDeg = Number(robotAngle.value);
+    const angle = angleDeg * Math.PI / 180;
+
+    const relX = Number(relativeX.value);
+    const relY = Number(relativeY.value);
+
+    robotXValue.textContent = rx;
+    robotYValue.textContent = ry;
+    robotAngleValue.textContent = angleDeg + "°";
+    relativeXValue.textContent = relX;
+    relativeYValue.textContent = relY;
+
+    const globalX = rx + relX * Math.cos(angle) - relY * Math.sin(angle);
+    const globalY = ry + relX * Math.sin(angle) + relY * Math.cos(angle);
+
+    globalCoords.textContent = `Poziție globală: (${globalX.toFixed(1)} , ${globalY.toFixed(1)})`;
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    ctx.strokeStyle = "#2a355d";
+
+    for(let x = 0; x < canvas.width; x += 50){
+        ctx.beginPath();
+        ctx.moveTo(x,0);
+        ctx.lineTo(x,canvas.height);
+        ctx.stroke();
+    }
+
+    for(let y = 0; y < canvas.height; y += 50){
+        ctx.beginPath();
+        ctx.moveTo(0,y);
+        ctx.lineTo(canvas.width,y);
+        ctx.stroke();
+    }
+
+    ctx.fillStyle = "#7c8cff";
+
+    ctx.beginPath();
+    ctx.arc(rx, ry, 12, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = "#7c8cff";
+    ctx.lineWidth = 3;
+
+    ctx.beginPath();
+    ctx.moveTo(rx, ry);
+    ctx.lineTo(
+        rx + Math.cos(angle) * 50,
+        ry + Math.sin(angle) * 50
+    );
+    ctx.stroke();
+
+    ctx.fillStyle = "#00d084";
+
+    ctx.beginPath();
+    ctx.arc(globalX, globalY, 10, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = "#00d084";
+    ctx.setLineDash([8,8]);
+
+    ctx.beginPath();
+    ctx.moveTo(rx, ry);
+    ctx.lineTo(globalX, globalY);
+    ctx.stroke();
+
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = "white";
+    ctx.font = "14px Arial";
+
+    ctx.fillText("Robot", rx + 15, ry - 15);
+    ctx.fillText("Obiect", globalX + 15, globalY - 15);
+}
+
+robotX.addEventListener("input", updateSimulation);
+robotY.addEventListener("input", updateSimulation);
+robotAngle.addEventListener("input", updateSimulation);
+relativeX.addEventListener("input", updateSimulation);
+relativeY.addEventListener("input", updateSimulation);
+
+updateSimulation();
+
+</script>
+    </main>
+
+</body>
+</html>

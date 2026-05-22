@@ -1,0 +1,201 @@
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#0b1020;
+    color:white;
+}
+
+.page{
+    width:min(900px, 92%);
+    margin:60px auto;
+    background:#121a33;
+    padding:30px;
+    border-radius:20px;
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+.back-link{
+    display:inline-block;
+    margin-bottom:20px;
+    color:#7c8cff;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+p{
+    color:#aab6d6;
+    line-height:1.7;
+}
+h2{
+    margin-top:40px;
+    margin-bottom:16px;
+
+    color:#ffffff;
+}
+
+ul{
+    margin-top:10px;
+    margin-left:24px;
+
+    color:#aab6d6;
+
+    line-height:1.8;
+}
+
+li{
+    margin-bottom:6px;
+}
+
+.formula-card{
+
+    background:#182241;
+
+    border:1px solid rgba(255,255,255,0.06);
+
+    border-radius:16px;
+
+    padding:18px;
+
+    margin-top:16px;
+    margin-bottom:16px;
+
+    overflow-x:auto;
+}
+
+.formula-card code{
+
+    color:#7c8cff;
+
+    font-size:1rem;
+
+    font-family:Consolas, monospace;
+}
+h2{
+    margin-top:40px;
+    margin-bottom:16px;
+
+    color:#ffffff;
+}
+
+ul{
+    margin-top:10px;
+    margin-left:24px;
+
+    color:#aab6d6;
+
+    line-height:1.8;
+}
+
+li{
+    margin-bottom:6px;
+}
+
+.formula-card{
+
+    background:#182241;
+
+    border:1px solid rgba(255,255,255,0.06);
+
+    border-radius:16px;
+
+    padding:18px;
+
+    margin-top:16px;
+    margin-bottom:16px;
+
+    overflow-x:auto;
+}
+
+.formula-card code{
+
+    color:#7c8cff;
+
+    font-size:1rem;
+
+    font-family:Consolas, monospace;
+}
+h2{
+    margin-top:40px;
+    margin-bottom:16px;
+
+    color:#ffffff;
+}
+
+ul{
+    margin-top:10px;
+    margin-left:24px;
+
+    color:#aab6d6;
+
+    line-height:1.8;
+}
+
+li{
+    margin-bottom:6px;
+}
+
+.formula-card{
+
+    background:#182241;
+
+    border:1px solid rgba(255,255,255,0.06);
+
+    border-radius:16px;
+
+    padding:18px;
+
+    margin-top:16px;
+    margin-bottom:16px;
+
+    overflow-x:auto;
+}
+
+.formula-card code{
+
+    color:#7c8cff;
+
+    font-size:1rem;
+
+    font-family:Consolas, monospace;
+}
+.vision-sim{
+
+    margin-top:40px;
+
+    display:flex;
+    flex-direction:column;
+
+    gap:20px;
+}
+
+.slider-group{
+
+    display:flex;
+    flex-direction:column;
+
+    gap:8px;
+}
+
+.slider-group label{
+    color:white;
+    font-weight:600;
+}
+
+.slider-group span{
+    color:#7c8cff;
+}
+
+.slider-group input{
+    width:100%;
+}
+
+#visionCanvas{
+
+    width:100%;
+
+    background:#10182f;
+
+    border-radius:20px;
+
+    border:1px solid rgba(255,255,255,0.08);
+}

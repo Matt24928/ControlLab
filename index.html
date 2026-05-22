@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ControlLab</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">ControlLab</div>
+
+        <div class="nav-links">
+            <a href="pages/pid.html">PID</a>
+            <a href="pages/vision.html">Vision</a>
+            <a href="pages/motion.html">Motion</a>
+            <a href="pages/odometry.html">Odometrie</a>
+        </div>
+        <button id="themeToggle" class="theme-toggle">
+        🌙
+        </button>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Platformă educațională de robotică</div>
+
+            <h1>Învață algoritmi de robotică vizual.</h1>
+
+            <p>
+                ControlLab este o platformă educațională creată pentru a explica algoritmi de robotică
+                prin simulări interactive și explicații vizuale.
+            </p>
+
+            <div class="hero-buttons">
+                <a class="primary-btn" href="pages/pid.html">Deschide simulatorul PID</a>
+                <a class="secondary-btn" href="#topics">Explorează subiectele</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="topics-section" id="topics">
+        <h2>Module de învățare</h2>
+
+        <div class="topics-grid">
+            <div class="topic-card">
+                <div class="topic-icon">⚙️</div>
+                <h3>Controlere PID</h3>
+                <p>Află cum controlerele PID, PD și PIDF stabilizează roboții și controlează mișcarea.</p>
+                <a href="pages/pid.html">Deschide modul →</a>
+            </div>
+
+            <div class="topic-card">
+                <div class="topic-icon">📷</div>
+                <h3>Viziune computerizată</h3>
+                <p>Înțelege cum camerele detectează obiecte și calculează poziția folosind valorile tx și ty.</p>
+                <a href="pages/vision.html">Deschide modul →</a>
+            </div>
+
+            <div class="topic-card">
+                <div class="topic-icon">🚀</div>
+                <h3>Profilare a mișcării</h3>
+                <p>Descoperă accelerarea, decelerarea și mișcarea fluidă a unui robot.</p>
+                <a href="pages/motion.html">Deschide modul →</a>
+            </div>
+
+            <div class="topic-card">
+                <div class="topic-icon">📍</div>
+                <h3>Odometrie</h3>
+                <p>Învață cum roboții își urmăresc poziția folosind encodere și mișcarea roților.</p>
+                <a href="pages/odometry.html">Deschide modul →</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="about-card">
+            <h2>De ce ControlLab?</h2>
+            <p>
+                Algoritmii de robotică sunt adesea greu de înțeles doar din teorie.
+                ControlLab se concentrează pe explicații vizuale și simulări pentru a face învățarea mai ușoară
+                și mai intuitivă.
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <div>ControlLab • Platformă educațională de robotică</div>
+    </footer>
+<script src="main.js"></script>
+</body>
+</html>
